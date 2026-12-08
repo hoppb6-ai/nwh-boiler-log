@@ -1023,12 +1023,16 @@ html.dark .man-gas { border-color: #9EC2F0; }
 html.dark .man-term dt { color: #CFE2FA; }
 html.dark #b1man mark { background: #6B4E00; color: #FFE7A6; }
 html.dark .man-term { border-bottom-color: #3A4658; }
+.moved-banner { background: #FFF4D6; color: #3D2E00; border: 3px solid #C77700; border-radius: 14px; padding: 14px; margin: 0 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.moved-h { font-size: 21px; line-height: 1.25; } .moved-btn { display: flex; align-items: center; justify-content: center; min-height: 56px; background: #1F3A5F; color: #fff !important; font-size: 21px; font-weight: 800; border-radius: 12px; text-decoration: none; padding: 8px 12px; text-align: center; }
+.moved-p { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
+html.dark .moved-banner { background: #3A2E0C; color: #FFE9A8; border-color: #E0A030; } html.dark .moved-btn { background: #3E6FAE; }
 </style>
 </head>
 <body class="locked">
 <div id="app">
 <header id="appHeader">
-  <h1 id="appTitle">NWH Log <small id="hdrVer">v3.5.1</small></h1>
+  <h1 id="appTitle">NWH Log <small id="hdrVer">v3.5.2</small></h1>
   <button onclick="calFocus=new Date();showScreen('home')" aria-label="Today">Today</button>
   <button onclick="saveSheet()" aria-label="Save or restore backup" id="hdrSave">💾 Save</button>
   <button onclick="lockApp()" aria-label="Lock">🔒</button>
@@ -1047,6 +1051,11 @@ html.dark .man-term { border-bottom-color: #3A4658; }
 
 <!-- Home -->
 <div id="home" class="screen">
+  <div class="moved-banner" id="movedBanner" role="region" aria-label="This app has moved">
+    <b class="moved-h">📦 This app has moved to the new NWH Log</b>
+    <a class="moved-btn" href="https://hoppb6-ai.github.io/nwh-log/" target="_blank" rel="noopener">Open the new NWH Log ›</a>
+    <p class="moved-p">Your readings are in the new app. If anything is missing, save a backup here (More → Backup) and restore it in the new app.</p>
+  </div>
   <div class="ex-banner"><span>📘 Includes example data</span><button class="small secondary" onclick="removeExamples()">Remove</button></div>
   <div class="ex-banner save-banner" id="saveReminder"><span>💾 Save a backup file</span><button class="small" onclick="saveFile()">Save</button><button class="small secondary" onclick="dismissSaveReminder()" aria-label="Dismiss">✕</button></div>
   <div class="card">
@@ -1260,7 +1269,7 @@ html.dark .man-term { border-bottom-color: #3A4658; }
 </div>
   <button class="danger" onclick="lockApp()">Lock App</button>
   <p style="text-align:center"><span id="offlineBadge" class="badge wait">…</span></p>
-  <p class="muted" style="text-align:center" id="appVer">NWH Log v3.5.1 · all data stays on this device</p>
+  <p class="muted" style="text-align:center" id="appVer">NWH Log v3.5.2 · all data stays on this device</p>
 </div>
 
 <!-- Restore -->
@@ -3111,7 +3120,7 @@ async function exportSheet(scr, kind) {
 
 /* ===================== Polish & power features (v2) =====================
    Trends · Daily report · Smart entry · Home dashboard · Round mode · Dark mode · Feedback/offline badge */
-const APP_VER = '3.5.1';
+const APP_VER = '3.5.2';
 const haptic = el => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} if (el && el.classList) { el.classList.remove('tap-ok'); void el.offsetWidth; el.classList.add('tap-ok'); } };
 const addDayKey = (k, n) => { const d = parseYmd(k); d.setDate(d.getDate() + n); return ymd(d); };
 const wsItem = () => getChecklist().find(i => i.sections);
